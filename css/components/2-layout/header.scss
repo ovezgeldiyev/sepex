@@ -1,0 +1,64 @@
+@use "../1-main/mixin.scss" as *;
+@use "../1-main/variables.scss" as *;
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  background: $main;
+  &.sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    animation-name: sticky;
+    animation-duration: 0.4s;
+  }
+  &__inner {
+    padding: 13px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    &-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 115px;
+      img {
+        width: 100%;
+      }
+    }
+  }
+}
+// 1024px
+@include lg-xlg {
+  .header {
+    &__inner {
+      padding: 18px 0;
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .header {
+    .auto__container {
+      padding: 0 20px;
+    }
+    &__inner {
+      &-logo {
+        width: 90px;
+      }
+    }
+  }
+}
+@keyframes sticky {
+  0% {
+    top: -60px;
+    opacity: 0;
+  }
+  100% {
+    top: 0;
+    opacity: 1;
+  }
+}

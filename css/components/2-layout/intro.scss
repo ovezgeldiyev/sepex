@@ -1,0 +1,87 @@
+@use "../1-main/mixin.scss" as *;
+@use "../1-main/variables.scss" as *;
+.intro {
+  padding: 120px 0 80px;
+  &__inner {
+    &-title {
+      h1 {
+        margin-bottom: 16px;
+      }
+      p {
+        max-width: 547px;
+        color: $textColor;
+        padding: 16px 0;
+      }
+    }
+    &-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      h1 {
+        width: calc(42% - 15px);
+        max-width: 510px;
+        margin: 0;
+      }
+    }
+    &-text {
+      width: calc(58% - 15px);
+      max-width: 724px;
+      padding: 25px 0;
+      p {
+        color: $textColor;
+      }
+    }
+    h6 {
+      margin-bottom: 16px;
+    }
+  }
+}
+// 1380px
+@include xxxlg-xxxxlg {
+  .intro {
+    padding: 100px 0;
+  }
+}
+// 1180px
+@include xlg-xxlg {
+  .intro {
+    padding: 80px 0;
+  }
+}
+// 930px
+@include md-lg {
+  .intro {
+    padding: 80px 0 64px;
+    &__inner {
+      &-row {
+        flex-direction: column;
+        h1 {
+          width: 100%;
+          max-width: unset;
+          margin-bottom: 16px;
+        }
+      }
+      &-text {
+        width: 100%;
+        max-width: unset;
+        padding: 0;
+        p {
+          font-size: 14px;
+          line-height: 22px;
+        }
+      }
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .intro {
+    &__inner {
+      &-title {
+        p {
+          padding: 0;
+        }
+      }
+    }
+  }
+}
